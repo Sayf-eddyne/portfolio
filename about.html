@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biographie complète – Saif Eddine Bouallegui</title>
+    <meta
+      name="description"
+      content="Découvrez la biographie complète de Saif Eddine Bouallegui : ingénieur mobile spécialisé Android, Flutter et architecture logicielle, son parcours, ses valeurs et sa vision du développement."
+    />
+
+    <!-- Polices Google Fonts (mêmes que le portfolio principal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── Reprise du design system du portfolio ── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg:          #F5F4F0;
+        --text:        #151515;
+        --text-muted:  #5E646E;
+        --yellow:      #FF2D95;
+        --border:      rgba(21, 23, 27, 0.08);
+        --serif:       'Cormorant Garamond', serif;
+        --sans:        'Montserrat', sans-serif;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* ── Barre de navigation de la page bio ── */
+      .bio-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.3rem 4rem;
+        background: rgba(245, 244, 240, 0.6);
+        backdrop-filter: blur(4px);
+        border-bottom: 1px solid transparent;
+        transition: background 0.4s ease, border-color 0.4s ease, padding 0.3s ease;
+      }
+
+      /* Navbar opaque après 100px de scroll (classée via JS) */
+      .bio-nav--scrolled {
+        background: rgba(245, 244, 240, 0.95);
+        backdrop-filter: blur(18px);
+        border-bottom-color: var(--border);
+        padding-top: 0.9rem;
+        padding-bottom: 0.9rem;
+      }
+
+      .bio-nav-logo {
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--text);
+        text-decoration: none;
+        letter-spacing: 0.15em;
+      }
+
+      .bio-nav-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--text);
+        text-decoration: none;
+        padding: 0.7rem 1.6rem;
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        transition: all 0.3s ease;
+      }
+
+      .bio-nav-back:hover {
+        background: var(--text);
+        color: #FFFFFF;
+        border-color: var(--text);
+        transform: translateX(-3px);
+      }
+
+      /* ── Bannière Hero de la page bio ── */
+      .bio-hero {
+        padding: 8rem 4rem 6rem;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+      }
+
+      .bio-hero-label {
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 1.5rem;
+      }
+
+      .bio-hero-title {
+        font-family: var(--serif);
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 300;
+        line-height: 1.05;
+        margin-bottom: 2rem;
+        color: var(--text);
+      }
+
+      .bio-hero-title .outline {
+        color: transparent;
+        -webkit-text-stroke: 1.2px var(--text);
+        font-style: italic;
+      }
+
+      .bio-hero-intro {
+        font-family: var(--serif);
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        font-style: italic;
+        font-weight: 300;
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Séparateur éditorial */
+      .bio-divider {
+        width: 60px;
+        height: 2px;
+        background: var(--yellow);
+        margin: 3rem auto;
+      }
+
+      /* ── Layout du corps de la page bio ── */
+      .bio-page-body {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 4rem 8rem;
+      }
+
+      /* Sections de contenu */
+      .bio-chapter {
+        margin-bottom: 4.5rem;
+        position: relative;
+        padding-left: 2.5rem;
+        border-left: 2px solid var(--border);
+        transition: border-color 0.3s;
+      }
+
+      .bio-chapter:hover {
+        border-left-color: var(--yellow);
+      }
+
+      .bio-chapter-num {
+        font-family: var(--sans);
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--yellow);
+        background: var(--text);
+        padding: 3px 10px;
+        border-radius: 3px;
+        display: inline-block;
+        margin-bottom: 1.2rem;
+      }
+
+      .bio-chapter-title {
+        font-family: var(--serif);
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        font-weight: 300;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+      }
+
+      .bio-chapter-title em {
+        font-style: italic;
+        color: var(--text-muted);
+      }
+
+      .bio-chapter p {
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        line-height: 1.95;
+        color: #4A4E56;
+        margin-bottom: 1.2rem;
+      }
+
+      .bio-chapter p:last-child {
+        margin-bottom: 0;
+      }
+
+      .bio-chapter p strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      /* Bloc citation mis en valeur */
+      .bio-pullquote {
+        background: var(--text);
+        color: #F5F4F0;
+        padding: 3rem 3.5rem;
+        border-radius: 12px;
+        margin: 3rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bio-pullquote::before {
+        content: '"';
+        font-family: var(--serif);
+        font-size: 12rem;
+        line-height: 1;
+        color: var(--yellow);
+        opacity: 0.12;
+        position: absolute;
+        top: -2rem;
+        left: 1rem;
+        pointer-events: none;
+      }
+
+      .bio-pullquote p {
+        font-family: var(--serif);
+        font-size: clamp(1.2rem, 2vw, 1.7rem);
+        font-style: italic;
+        font-weight: 300;
+        line-height: 1.5;
+        color: #FFFFFF;
+        position: relative;
+        z-index: 1;
+      }
+
+      .bio-pullquote cite {
+        display: block;
+        margin-top: 1rem;
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--yellow);
+        font-style: normal;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Timeline de parcours */
+      .bio-timeline {
+        margin: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .bio-timeline-item {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 2rem;
+        padding-bottom: 2.5rem;
+        position: relative;
+      }
+
+      .bio-timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 99px;
+        top: 24px;
+        bottom: 0;
+        width: 1px;
+        background: var(--border);
+      }
+
+      .bio-timeline-item:last-child::after {
+        display: none;
+      }
+
+      .bio-timeline-date {
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-align: right;
+        padding-top: 3px;
+        letter-spacing: 0.05em;
+      }
+
+      .bio-timeline-content {
+        padding-left: 2rem;
+        position: relative;
+      }
+
+      .bio-timeline-content::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--yellow);
+        border: 2px solid var(--text);
+      }
+
+      .bio-timeline-role {
+        font-family: var(--sans);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+
+      .bio-timeline-place {
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-bottom: 0.7rem;
+      }
+
+      .bio-timeline-desc {
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        line-height: 1.8;
+        color: #4A4E56;
+      }
+
+      /* Grille de compétences (dans la page bio) */
+      .bio-skills-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 1.5rem;
+      }
+
+      .bio-skill-pill {
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text);
+        background: #FFFFFF;
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        padding: 5px 14px;
+        letter-spacing: 0.03em;
+        transition: all 0.25s;
+      }
+
+      .bio-skill-pill:hover {
+        background: var(--text);
+        color: var(--yellow);
+        border-color: var(--text);
+      }
+
+      /* ── Section Contact bas de page ── */
+
+      /* Anneaux décoratifs */
+      .bio-contact-section {
+        background: var(--text);
+        padding: 7rem 4rem 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bio-contact-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 45, 149, 0.06);
+        pointer-events: none;
+      }
+      .bio-contact-ring--1 {
+        width: 500px; height: 500px;
+        top: -160px; right: -100px;
+        animation: bioRingRotate 35s linear infinite;
+      }
+      .bio-contact-ring--2 {
+        width: 300px; height: 300px;
+        bottom: 60px; left: -60px;
+        border-color: rgba(255, 45, 149,0.04);
+        animation: bioRingRotate 25s linear infinite reverse;
+      }
+      @keyframes bioRingRotate { to { transform: rotate(360deg); } }
+
+      /* Layout intérieur */
+      .bio-contact-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
+        padding-bottom: 5rem;
+      }
+
+      /* Colonne gauche */
+      .bio-contact-left { display: flex; flex-direction: column; }
+
+      .bio-contact-label {
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        color: var(--yellow);
+        display: block;
+        margin-bottom: 1.2rem;
+      }
+
+      .bio-contact-title {
+        font-family: var(--serif);
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        font-weight: 300;
+        line-height: 1.1;
+        color: #FFFFFF;
+        margin-bottom: 1.5rem;
+      }
+      .bio-contact-title em { font-style: italic; color: var(--yellow); }
+
+      .bio-contact-pitch {
+        font-family: var(--sans);
+        font-size: 0.88rem;
+        line-height: 1.85;
+        color: rgba(245,244,240,0.55);
+        margin-bottom: 2rem;
+      }
+
+      /* Mailto */
+      .bio-mailto {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--yellow);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 45, 149,0.3);
+        padding-bottom: 3px;
+        margin-bottom: 2.2rem;
+        transition: all 0.3s ease;
+        word-break: break-all;
+      }
+      .bio-mailto:hover { color: #fff; border-bottom-color: rgba(255,255,255,0.4); transform: translateX(3px); }
+
+      /* Séparateur */
+      .bio-sep {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+      }
+      .bio-sep-line { flex: 1; height: 1px; background: rgba(245,244,240,0.1); }
+      .bio-sep-text {
+        font-family: var(--sans);
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: rgba(245,244,240,0.3);
+        white-space: nowrap;
+      }
+
+      /* Icônes réseaux sociaux */
+      .bio-socials { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+      .bio-social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px; height: 46px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: rgba(245,244,240,0.65);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .bio-social-icon svg { width: 19px; height: 19px; fill: currentColor; }
+      .bio-social-icon:hover {
+        background: var(--yellow);
+        border-color: var(--yellow);
+        color: var(--text);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(255, 45, 149,0.2);
+      }
+      .bio-social-icon--wa:hover { background: #25D366; border-color: #25D366; color: #fff; box-shadow: 0 8px 20px rgba(37,211,102,0.25); }
+
+      /* Lien retour portfolio */
+      .bio-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: rgba(245,244,240,0.4);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .bio-back-link:hover { color: var(--yellow); }
+
+      /* Formulaire */
+      .bio-cform {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        backdrop-filter: blur(10px);
+      }
+
+      .bio-cform-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .bio-cform-field { display: flex; flex-direction: column; gap: 0.45rem; }
+
+      .bio-cform-label {
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(245,244,240,0.45);
+        transition: color 0.3s;
+      }
+      .bio-cform-field:focus-within .bio-cform-label { color: var(--yellow); }
+
+      .bio-cform-opt { font-weight: 400; text-transform: none; letter-spacing: 0; color: rgba(245,244,240,0.25); font-size: 0.65rem; }
+
+      .bio-cform-input {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 9px;
+        padding: 0.8rem 1rem;
+        font-family: var(--sans);
+        font-size: 0.85rem;
+        color: #fff;
+        outline: none;
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+      .bio-cform-input::placeholder { color: rgba(245,244,240,0.22); }
+      .bio-cform-input:focus { border-color: var(--yellow); background: rgba(255, 45, 149,0.05); box-shadow: 0 0 0 3px rgba(255, 45, 149,0.07); }
+
+      .bio-cform-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+      .bio-cform-field--error .bio-cform-input { border-color: #FF6B6B; background: rgba(255,107,107,0.05); }
+      .bio-cform-field--error .bio-cform-label { color: #FF8E8E; }
+
+      .bio-cform-error {
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        color: #FF8E8E;
+      }
+
+      .bio-cform-char {
+        font-family: var(--sans);
+        font-size: 0.65rem;
+        color: rgba(245,244,240,0.28);
+        text-align: right;
+      }
+
+      .bio-cform-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        background: var(--yellow);
+        color: var(--text);
+        border: none;
+        border-radius: 50px;
+        padding: 1rem 2rem;
+        font-family: var(--sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        box-shadow: 0 5px 18px rgba(255, 45, 149,0.2);
+        width: 100%;
+        margin-top: 0.3rem;
+      }
+      .bio-cform-submit svg { width: 15px; height: 15px; fill: currentColor; transition: transform 0.3s; }
+      .bio-cform-submit:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(255,255,255,0.12); }
+      .bio-cform-submit:hover svg { transform: translateX(4px); }
+      .bio-cform-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+      .bio-cform-success {
+        background: rgba(34,197,94,0.12);
+        border: 1px solid rgba(34,197,94,0.25);
+        border-radius: 9px;
+        padding: 0.9rem 1.2rem;
+        font-family: var(--sans);
+        font-size: 0.8rem;
+        color: #4ADE80;
+        text-align: center;
+      }
+
+      /* Footer bar */
+      .bio-footer-bar {
+        background: rgba(255,255,255,0.03);
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+      .bio-footer-bar-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1.6rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .bio-footer-copy {
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        color: rgba(245,244,240,0.28);
+      }
+      .bio-footer-totop {
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(245,244,240,0.4);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .bio-footer-totop:hover { color: var(--yellow); }
+
+      /* ── Responsive ── */
+      @media (max-width: 768px) {
+        .bio-nav { padding: 1rem 1.5rem; }
+        .bio-hero { padding: 5rem 1.5rem 4rem; }
+        .bio-page-body { padding: 0 1.5rem 5rem; }
+        .bio-chapter { padding-left: 1.5rem; }
+        .bio-pullquote { padding: 2rem 1.5rem; }
+        .bio-timeline-item { grid-template-columns: 80px 1fr; gap: 1rem; }
+        .bio-contact-section { padding: 5rem 1.5rem 0; }
+        .bio-contact-inner { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 4rem; }
+        .bio-cform-row { grid-template-columns: 1fr; }
+        .bio-footer-bar-inner { flex-direction: column; text-align: center; padding: 1.2rem 1rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ── NAVIGATION ── -->
+    <nav class="bio-nav">
+      <a href="/" class="bio-nav-logo">S.E.B</a>
+      <a href="/" class="bio-nav-back">
+        ← Retour au portfolio
+      </a>
+    </nav>
+
+    <!-- ── HERO DE LA PAGE BIO ── -->
+    <header class="bio-hero">
+      <span class="bio-hero-label">Biographie Complète</span>
+      <h1 class="bio-hero-title">
+        Saif Eddine <br />
+        <span class="outline">Bouallegui</span>
+      </h1>
+      <div class="bio-divider"></div>
+      <p class="bio-hero-intro">
+        Ingénieur Mobile, architecte logiciel et passionné d'expériences utilisateur fluides. Voici mon histoire, ma vision, et ce qui me fait avancer.
+      </p>
+    </header>
+
+    <!-- ── CORPS DE LA BIOGRAPHIE ── -->
+    <main class="bio-page-body">
+
+      <!-- Chapitre 1 : Parcours Académique -->
+      <section class="bio-chapter">
+        <span class="bio-chapter-num">Chapitre 01</span>
+        <h2 class="bio-chapter-title">Les <em>fondations</em> académiques</h2>
+        <p>
+          Mon parcours dans l'ingénierie logicielle a commencé bien avant d'obtenir mon diplôme. Dès les premières années universitaires, une évidence s'impose : le développement mobile allait être le territoire où je bâtirais mon avenir professionnel. Fasciné par la puissance de calcul des smartphones et la capacité à toucher des millions d'utilisateurs via une application, je me suis orienté vers une spécialisation poussée.
+        </p>
+        <p>
+          Titulaire d'un <strong>Master en Ingénierie du Développement Mobile</strong>, j'ai acquis des compétences théoriques solides en algorithmique, génie logiciel, bases de données et architecture système. Ces fondations académiques m'ont appris une chose essentielle : un bon développeur ne code pas d'abord, il pense d'abord.
+        </p>
+        <p>
+          Mes années d'études m'ont également exposé à la rigueur du <strong>développement Android natif avec Java</strong>, avant de voir Kotlin prendre progressivement le dessus. Cette dualité m'a permis de comprendre les racines du SDK Android — un avantage considérable lorsqu'il s'agit de gérer des projets de migration ou de maintenir des codebases legacy.
+        </p>
+      </section>
+
+      <!-- Pullquote 1 -->
+      <blockquote class="bio-pullquote">
+        <p>
+          « Un bon produit mobile ne se remarque pas — il s'oublie, car il est naturel. »
+        </p>
+        <cite>— Saif Eddine Bouallegui</cite>
+      </blockquote>
+
+      <!-- Chapitre 2 : Expertise Technique -->
+      <section class="bio-chapter">
+        <span class="bio-chapter-num">Chapitre 02</span>
+        <h2 class="bio-chapter-title">Une expertise <em>technique</em> à 360°</h2>
+        <p>
+          Aujourd'hui, mon expertise couvre l'intégralité du cycle de vie d'une application mobile moderne. Côté <strong>Android natif</strong>, je maîtrise Kotlin, Jetpack Compose, les Coroutines, Hilt/Dagger pour l'injection de dépendances, Room et SQLite pour la persistance, et Retrofit/OkHttp pour la communication réseau.
+        </p>
+        <p>
+          Du côté <strong>multiplateforme</strong>, Flutter et Dart me permettent de livrer des applications iOS et Android depuis une seule base de code, sans jamais sacrifier la fluidité des 60 fps ni la cohérence du design natif. La gestion d'état avec BLoC et Riverpod m'est devenue aussi naturelle que la respiration.
+        </p>
+        <p>
+          Sur le plan <strong>backend et cloud</strong>, je travaille régulièrement avec Firebase (Firestore, Auth, Cloud Functions, FCM), et j'intègre des API REST conçues avec Spring Boot ou Ktor selon le contexte du projet. La conteneurisation Docker et l'intégration continue via GitHub Actions font également partie de mon quotidien.
+        </p>
+
+        <!-- Stack technique visuelle -->
+        <div class="bio-skills-cloud">
+          <span class="bio-skill-pill">Kotlin</span>
+          <span class="bio-skill-pill">Java</span>
+          <span class="bio-skill-pill">Jetpack Compose</span>
+          <span class="bio-skill-pill">Coroutines</span>
+          <span class="bio-skill-pill">Flutter</span>
+          <span class="bio-skill-pill">Dart</span>
+          <span class="bio-skill-pill">Swift</span>
+          <span class="bio-skill-pill">SwiftUI</span>
+          <span class="bio-skill-pill">React</span>
+          <span class="bio-skill-pill">JavaScript</span>
+          <span class="bio-skill-pill">TypeScript</span>
+          <span class="bio-skill-pill">Node.js</span>
+          <span class="bio-skill-pill">Firebase</span>
+          <span class="bio-skill-pill">Spring Boot</span>
+          <span class="bio-skill-pill">Ktor</span>
+          <span class="bio-skill-pill">REST API</span>
+          <span class="bio-skill-pill">Room / SQLite</span>
+          <span class="bio-skill-pill">Hilt / Dagger</span>
+          <span class="bio-skill-pill">Clean Architecture</span>
+          <span class="bio-skill-pill">MVVM</span>
+          <span class="bio-skill-pill">Git / GitFlow</span>
+          <span class="bio-skill-pill">CI/CD</span>
+          <span class="bio-skill-pill">Docker</span>
+        </div>
+      </section>
+
+      <!-- Chapitre 3 : Parcours Professionnel (Timeline) -->
+      <section class="bio-chapter">
+        <span class="bio-chapter-num">Chapitre 03</span>
+        <h2 class="bio-chapter-title">Parcours <em>professionnel</em></h2>
+        <p>
+          Chaque expérience a contribué à forger ma vision d'un ingénieur complet — à la fois architecte, développeur, et partenaire stratégique pour les équipes produit.
+        </p>
+
+        <div class="bio-timeline">
+          <div class="bio-timeline-item">
+            <span class="bio-timeline-date">2024 →</span>
+            <div class="bio-timeline-content">
+              <div class="bio-timeline-role">Ingénieur Mobile Senior (Freelance)</div>
+              <div class="bio-timeline-place">Indépendant — Tunisie &amp; Remote</div>
+              <div class="bio-timeline-desc">
+                Conception et livraison d'applications Android/iOS pour des clients dans le domaine de la santé, de l'éducation et du commerce. Migration de codebases Java vers Kotlin, intégration d'architectures propres et accompagnement au déploiement sur les stores.
+              </div>
+            </div>
+          </div>
+          <div class="bio-timeline-item">
+            <span class="bio-timeline-date">2023</span>
+            <div class="bio-timeline-content">
+              <div class="bio-timeline-role">Développeur Flutter</div>
+              <div class="bio-timeline-place">Projet collectif – Équipe universitaire</div>
+              <div class="bio-timeline-desc">
+                Développement d'une application de covoiturage cross-platform en Flutter avec gestion d'état BLoC, intégration Google Maps API, authentification Firebase et notifications push FCM.
+              </div>
+            </div>
+          </div>
+          <div class="bio-timeline-item">
+            <span class="bio-timeline-date">2022</span>
+            <div class="bio-timeline-content">
+              <div class="bio-timeline-role">Stage – Développeur Android</div>
+              <div class="bio-timeline-place">Startup locale, Tunis</div>
+              <div class="bio-timeline-desc">
+                Participation au développement d'une application de gestion RH en Kotlin/MVVM. Premières expériences avec Room, Retrofit et Hilt dans un contexte de production réel.
+              </div>
+            </div>
+          </div>
+          <div class="bio-timeline-item">
+            <span class="bio-timeline-date">2021</span>
+            <div class="bio-timeline-content">
+              <div class="bio-timeline-role">Premier projet Android autonome</div>
+              <div class="bio-timeline-place">Projet personnel</div>
+              <div class="bio-timeline-desc">
+                Publication de ma première application Android sur le Google Play Store : une app de gestion de tâches en Java avec SQLite. Première confrontation avec les exigences des stores et l'expérience de l'utilisateur final.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pullquote 2 -->
+      <blockquote class="bio-pullquote">
+        <p>
+          « Je ne cherche pas à écrire du code parfait. Je cherche à résoudre le bon problème, de la bonne façon, au bon moment. »
+        </p>
+        <cite>— Saif Eddine Bouallegui</cite>
+      </blockquote>
+
+      <!-- Chapitre 4 : Philosophie -->
+      <section class="bio-chapter">
+        <span class="bio-chapter-num">Chapitre 04</span>
+        <h2 class="bio-chapter-title">Philosophie de <em>développement</em></h2>
+        <p>
+          Si je devais résumer mon approche en un mot, ce serait : <strong>intentionnalité</strong>. Chaque décision architecturale, chaque convention de nommage, chaque animation d'interface doit être le fruit d'une intention claire — pas d'une habitude ou d'une copie aveugle d'un pattern vu en ligne.
+        </p>
+        <p>
+          Je crois profondément que la <strong>qualité logicielle et la vitesse de livraison ne sont pas ennemies</strong>. Une architecture propre (Clean Architecture, SOLID, DI) réduit la dette technique et accélère les itérations futures. Les tests unitaires et d'intégration ne sont pas une charge — ce sont des filets de sécurité qui libèrent la créativité.
+        </p>
+        <p>
+          Au niveau humain, je m'applique à <strong>communiquer clairement</strong>, aussi bien avec les équipes techniques qu'avec les parties prenantes non-techniques. Un développeur qui sait expliquer ses choix en langage compréhensible est infiniment plus précieux qu'un génie solitaire incompris.
+        </p>
+        <p>
+          Enfin, je reste un éternel apprenant. L'écosystème mobile évolue à une vitesse vertigineuse — Kotlin Multiplatform, Compose Multiplatform, Gemini on-device, les nouvelles directives Material You — et la curiosité est ma plus grande force professionnelle.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- ── SECTION CONTACT / APPEL À L'ACTION FINAL ── -->
+    <section class="bio-contact-section" id="contact">
+      <!-- Décorations de fond -->
+      <div class="bio-contact-ring bio-contact-ring--1" aria-hidden="true"></div>
+      <div class="bio-contact-ring bio-contact-ring--2" aria-hidden="true"></div>
+
+      <div class="bio-contact-inner">
+
+        <!-- Colonne gauche : titre + mailto + réseaux -->
+        <div class="bio-contact-left">
+          <span class="bio-contact-label">Travaillons ensemble</span>
+          <h2 class="bio-contact-title">
+            Un projet<br>à <em>concrétiser</em>&nbsp;?
+          </h2>
+          <p class="bio-contact-pitch">
+            Que ce soit pour une application mobile, une architecture à repenser ou une collaboration freelance, je suis disponible et enthousiaste à l'idée d'en discuter.
+          </p>
+
+          <!-- Lien mailto direct -->
+          <a href="mailto:bouallegui.saifeddine@gmail.com" class="bio-mailto">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            bouallegui.saifeddine@gmail.com
+          </a>
+
+          <!-- Séparateur -->
+          <div class="bio-sep">
+            <span class="bio-sep-line"></span>
+            <span class="bio-sep-text">ou sur les réseaux</span>
+            <span class="bio-sep-line"></span>
+          </div>
+
+          <!-- Icônes réseaux sociaux -->
+          <div class="bio-socials">
+            <a href="https://www.linkedin.com/in/saif-eddine-bouallegui-31769825b/" target="_blank" rel="noreferrer" class="bio-social-icon" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noreferrer" class="bio-social-icon" title="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" class="bio-social-icon" title="Twitter / X" aria-label="Twitter X">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://wa.me/21620518373" target="_blank" rel="noreferrer" class="bio-social-icon bio-social-icon--wa" title="WhatsApp" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.338 5.395 0 11.95 0a11.821 11.821 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L0 24zm6.59-20.35a9.825 9.825 0 0 0-2.893 6.994c-.003 2.006.516 3.963 1.51 5.66l.361.61-.998 3.648 3.74-.982.36.213a9.873 9.873 0 0 0 5.033 1.378h.005c5.451 0 9.885-4.437 9.888-9.886a9.822 9.822 0 0 0-2.898-6.988 9.825 9.825 0 0 0-6.992-2.893c-5.452 0-9.887 4.434-9.887 9.884zm10.882 7.788c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            </a>
+          </div>
+
+          <!-- Lien retour -->
+          <a href="/" class="bio-back-link">← Retour au portfolio</a>
+        </div>
+
+        <!-- Colonne droite : Formulaire -->
+        <div>
+          <form class="bio-cform" id="bio-contact-form" novalidate>
+            <div class="bio-cform-row">
+              <!-- Nom -->
+              <div class="bio-cform-field" id="field-name">
+                <label for="bio-cf-name" class="bio-cform-label">Nom complet</label>
+                <input id="bio-cf-name" name="name" type="text" class="bio-cform-input" placeholder="Saif Eddine Bouallegui" autocomplete="name" />
+                <span class="bio-cform-error" id="err-name" hidden>⚠ Au moins 2 caractères requis.</span>
+              </div>
+              <!-- Email -->
+              <div class="bio-cform-field" id="field-email">
+                <label for="bio-cf-email" class="bio-cform-label">Adresse e-mail</label>
+                <input id="bio-cf-email" name="email" type="email" class="bio-cform-input" placeholder="vous@exemple.com" autocomplete="email" />
+                <span class="bio-cform-error" id="err-email" hidden>⚠ E-mail invalide.</span>
+              </div>
+            </div>
+
+            <!-- Sujet (optionnel) -->
+            <div class="bio-cform-field">
+              <label for="bio-cf-subject" class="bio-cform-label">Sujet <span class="bio-cform-opt">(optionnel)</span></label>
+              <input id="bio-cf-subject" name="subject" type="text" class="bio-cform-input" placeholder="Proposition de projet, question…" />
+            </div>
+
+            <!-- Message -->
+            <div class="bio-cform-field" id="field-message">
+              <label for="bio-cf-message" class="bio-cform-label">Message</label>
+              <textarea id="bio-cf-message" name="message" class="bio-cform-input bio-cform-textarea" placeholder="Décrivez votre projet, vos besoins, votre timeline…" rows="5"></textarea>
+              <span class="bio-cform-char" id="char-count">0 / 20 caractères minimum</span>
+              <span class="bio-cform-error" id="err-message" hidden>⚠ 20 caractères minimum requis.</span>
+            </div>
+
+            <!-- Bouton -->
+            <button type="submit" class="bio-cform-submit" id="bio-submit-btn">
+              Envoyer le message
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+            </button>
+
+            <!-- Message succès -->
+            <div class="bio-cform-success" id="bio-success-msg" hidden>
+              ✓ Votre client e-mail a été ouvert avec le message pré-rempli. Merci !
+            </div>
+          </form>
+        </div>
+
+      </div><!-- /.bio-contact-inner -->
+
+      <!-- Footer bar compact -->
+      <div class="bio-footer-bar">
+        <div class="bio-footer-bar-inner">
+          <span class="bio-footer-copy">
+            &copy; <span id="bio-year"></span> Saif Eddine Bouallegui — Tous droits réservés
+          </span>
+          <a href="#" class="bio-footer-totop">↑ Haut de page</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── SCRIPT : Validation du formulaire & année ── -->
+    <script>
+      // Année dynamique
+      document.getElementById('bio-year').textContent = new Date().getFullYear();
+
+      // Compteur de caractères en temps réel
+      const msgInput = document.getElementById('bio-cf-message');
+      const charCount = document.getElementById('char-count');
+      msgInput.addEventListener('input', () => {
+        charCount.textContent = `${msgInput.value.length} / 20 caractères minimum`;
+      });
+
+      // Validation & soumission
+      document.getElementById('bio-contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let valid = true;
+
+        const name    = document.getElementById('bio-cf-name');
+        const email   = document.getElementById('bio-cf-email');
+        const subject = document.getElementById('bio-cf-subject');
+        const message = msgInput;
+
+        // Helpers
+        const showErr = (id) => { document.getElementById(id).hidden = false; };
+        const hideErr = (id) => { document.getElementById(id).hidden = true; };
+        const markErr = (fieldId) => { document.getElementById(fieldId).classList.add('bio-cform-field--error'); };
+        const clearErr = (fieldId) => { document.getElementById(fieldId).classList.remove('bio-cform-field--error'); };
+
+        // Nom
+        if (!name.value.trim() || name.value.trim().length < 2) {
+          showErr('err-name'); markErr('field-name'); valid = false;
+        } else { hideErr('err-name'); clearErr('field-name'); }
+
+        // Email
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim() || !emailRe.test(email.value)) {
+          showErr('err-email'); markErr('field-email'); valid = false;
+        } else { hideErr('err-email'); clearErr('field-email'); }
+
+        // Message
+        if (!message.value.trim() || message.value.trim().length < 20) {
+          showErr('err-message'); markErr('field-message'); valid = false;
+        } else { hideErr('err-message'); clearErr('field-message'); }
+
+        if (!valid) return;
+
+        // Préparer mailto et ouvrir
+        const btn = document.getElementById('bio-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Ouverture…';
+
+        const sub  = encodeURIComponent(subject.value || `Message de ${name.value.trim()}`);
+        const body = encodeURIComponent(`Nom : ${name.value.trim()}\nEmail : ${email.value.trim()}\n\n${message.value.trim()}`);
+
+        setTimeout(() => {
+          window.location.href = `mailto:bouallegui.saifeddine@gmail.com?subject=${sub}&body=${body}`;
+          document.getElementById('bio-success-msg').hidden = false;
+          btn.textContent = '✓ Message ouvert dans votre client mail';
+          btn.style.background = '#22C55E';
+          btn.style.color = '#fff';
+          // Reset form after 4s
+          setTimeout(() => {
+            document.getElementById('bio-contact-form').reset();
+            charCount.textContent = '0 / 20 caractères minimum';
+            btn.disabled = false;
+            btn.textContent = 'Envoyer le message';
+            btn.style.background = '';
+            btn.style.color = '';
+            document.getElementById('bio-success-msg').hidden = true;
+          }, 4000);
+        }, 500);
+      });
+
+      // Effacement des erreurs en temps réel par champ
+      document.getElementById('bio-cf-name').addEventListener('input', function() {
+        if (this.value.trim().length >= 2) {
+          document.getElementById('err-name').hidden = true;
+          document.getElementById('field-name').classList.remove('bio-cform-field--error');
+        }
+      });
+      document.getElementById('bio-cf-email').addEventListener('input', function() {
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)) {
+          document.getElementById('err-email').hidden = true;
+          document.getElementById('field-email').classList.remove('bio-cform-field--error');
+        }
+      });
+      document.getElementById('bio-cf-message').addEventListener('input', function() {
+        if (this.value.trim().length >= 20) {
+          document.getElementById('err-message').hidden = true;
+          document.getElementById('field-message').classList.remove('bio-cform-field--error');
+        }
+      });
+    </script>
+
+    <!-- Script principal : animations, navbar scroll, retour en haut -->
+    <script src="/script.js"></script>
+
+  </body>
+</html>
+
+
+  </body>
+</html>
