@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# HTML intermédiaires des CV (regénérés par node cv/build-cv.mjs)
+cv/out

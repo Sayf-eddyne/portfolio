@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback, lazy, Suspense } from 
 import './index.css';
 import heroImage from './assets/hero.png';
 import Certifications from './components/Certifications';
+import CvSection from './components/CvSection';
 import Navbar from './components/Navbar';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
@@ -630,6 +631,9 @@ function App() {
       {/* ── SECTION CERTIFICATIONS (cartes holographiques retournables) ── */}
       <Certifications />
 
+      {/* ── SECTION CV (7 formats téléchargeables) ── */}
+      <CvSection />
+
       {/* ── SECTION BUSINESS (COMPÉTENCES & SERVICES) ── */}
       <section className="business-section" id="business">
         <h2 className="section-huge-title">Business</h2>
@@ -814,7 +818,7 @@ function App() {
               <div className="about-photo-frame">
                 <img
                   src={heroImage}
-                  alt="Saif Eddine Bouallegui – Ingénieur Mobile"
+                  alt="Saif Eddine Bouallegui – étudiant en développement mobile"
                   className="about-photo-img"
                   loading="lazy"
                 />
