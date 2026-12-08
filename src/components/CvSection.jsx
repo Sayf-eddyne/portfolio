@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { CV_VERSION } from '../cvVersion';
 
 /* ═══════════════════════════════════════════════
    Section « CV » : 7 formats générés par cv/build-cv.mjs (dossier public/cv)
@@ -153,7 +154,7 @@ export default function CvSection() {
               <span className="cvs-sheet cvs-sheet--2" aria-hidden="true"></span>
               <a
                 className="cvs-sheet cvs-sheet--front interactive"
-                href={`/cv/cv-${cv.id}.pdf`}
+                href={`/cv/cv-${cv.id}.pdf?v=${CV_VERSION}`}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Ouvrir le CV ${cv.name} en PDF`}
@@ -161,7 +162,7 @@ export default function CvSection() {
                 {CVS.map((c, i) => (
                   <img
                     key={c.id}
-                    src={`/cv/cv-${c.id}.png`}
+                    src={`/cv/cv-${c.id}.png?v=${CV_VERSION}`}
                     alt={i === active ? `Aperçu du CV ${c.name} de Saif Eddine Bouallegui` : ''}
                     className={i === active ? 'is-on' : ''}
                     loading="lazy"
@@ -184,10 +185,10 @@ export default function CvSection() {
               ))}
             </div>
             <div className="cvs-actions">
-              <a className="cvs-btn cvs-btn--primary" href={`/cv/cv-${cv.id}.pdf`} download={`CV_${cv.name}_Saif_Eddine_Bouallegui.pdf`}>
+              <a className="cvs-btn cvs-btn--primary" href={`/cv/cv-${cv.id}.pdf?v=${CV_VERSION}`} download={`CV_${cv.name}_Saif_Eddine_Bouallegui.pdf`}>
                 <IconDownload /> Télécharger
               </a>
-              <a className="cvs-btn" href={`/cv/cv-${cv.id}.pdf`} target="_blank" rel="noreferrer">
+              <a className="cvs-btn" href={`/cv/cv-${cv.id}.pdf?v=${CV_VERSION}`} target="_blank" rel="noreferrer">
                 <IconEye /> Ouvrir le PDF
               </a>
             </div>

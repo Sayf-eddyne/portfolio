@@ -36,4 +36,12 @@ for (const t of TEMPLATES) {
 
 // Le bouton « Télécharger mon CV » du portfolio sert la version ATS
 copyFileSync(join(outPublic, 'cv-ats.pdf'), resolve(here, '..', 'public', 'cv-saif-eddine-bouallegui.pdf'));
-console.log('Terminé →', outPublic);
+
+// Numéro de version ajouté aux liens (?v=…) : force les navigateurs et le CDN
+// à recharger les nouveaux PDF et aperçus au lieu de servir l'ancienne copie en cache.
+const version = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
+writeFileSync(
+  resolve(here, '..', 'src', 'cvVersion.js'),
+  `// Généré par cv/build-cv.mjs — ne pas modifier à la main\nexport const CV_VERSION = '${version}';\n`
+);
+console.log('Terminé →', outPublic, '· version', version);

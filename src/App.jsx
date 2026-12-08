@@ -3,6 +3,7 @@ import './index.css';
 import heroImage from './assets/hero.png';
 import Certifications from './components/Certifications';
 import CvSection from './components/CvSection';
+import { CV_VERSION } from './cvVersion';
 import Navbar from './components/Navbar';
 import SplitText from './components/reactbits/SplitText';
 import ScrollReveal from './components/reactbits/ScrollReveal';
@@ -876,7 +877,7 @@ function App() {
             {/* Boutons d'action */}
             <div className="about-actions">
               <a
-                href="/cv-saif-eddine-bouallegui.pdf"
+                href={`/cv-saif-eddine-bouallegui.pdf?v=${CV_VERSION}`}
                 download
                 className="about-btn about-btn--primary"
               >
