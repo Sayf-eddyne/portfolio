@@ -195,7 +195,7 @@ export function chronologique() {
   body{font-family:Georgia,'Times New Roman',serif;font-size:9pt;line-height:1.22;color:#1a1a1a}
   header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #1a1a1a;padding-bottom:5pt}
   h1{font-size:22pt;font-weight:400;letter-spacing:.5pt}
-  .title{font-family:Arial,sans-serif;font-size:9.5pt;text-transform:uppercase;letter-spacing:1.2pt;color:#555;margin-top:2pt}
+  .title{font-family:Arial,sans-serif;font-size:9.5pt;text-transform:uppercase;letter-spacing:.3pt;color:#555;margin-top:2pt}
   .contact{text-align:right;font-family:Arial,sans-serif;font-size:8.4pt;line-height:1.45}
   h2{font-family:Arial,sans-serif;font-size:9.5pt;text-transform:uppercase;letter-spacing:1.5pt;margin:9pt 0 4pt;color:#555}
   .tl{display:grid;grid-template-columns:24mm 1fr;gap:0 10pt}

@@ -6,8 +6,8 @@
 export const person = {
   firstName: 'Saif Eddine',
   lastName: 'Bouallegui',
-  title: 'Développeur Mobile Android & Flutter',
-  status: 'Étudiant en Master Ingénierie du Développement Mobile',
+  title: 'Étudiant en développement mobile',
+  status: 'Master professionnel en Ingénierie du Développement Mobile (en cours)',
   location: 'Gabès, Tunisie',
   phone: '+216 20 518 373',
   email: 'boualleguisaifeddine@gmail.com',
